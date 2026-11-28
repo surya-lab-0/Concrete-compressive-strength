@@ -12,7 +12,9 @@ Concrete strength depends on the proportions of its ingredients and the curing t
 - **Data explorer:** browse the dataset and inspect feature distributions using histograms and box plots.
 - **Correlation analysis:** explore Pearson, Spearman, and Kendall correlations with a heatmap and strongest-correlation summary.
 - **Pairplot analysis:** choose numerical variables for pairwise visual exploration.
-- **Prediction studio:** enter concrete composition and age to estimate strength.
+- **Prediction studio:** enter concrete composition and age to estimate compressive strength.
+- **Mix composition analysis:** analyze the entered mix using binder composition, water-to-binder ratio (W/B), curing age, and the model prediction; display composition insights and practical observations.
+- **Prediction-based recommendations:** provide rule-based observations based on W/B ratio, binder composition, curing age, and predicted strength. Suggestions are advisory and do not automatically modify the user's mix inputs.
 - **Model evaluation:** inspect MAE, MSE, RMSE, R², actual-versus-predicted plot, residual plot, and evaluation records.
 - **Prediction history:** view predictions from the current session, compare them, and export history to CSV.
 
@@ -76,7 +78,7 @@ These are the notebook's recorded results; results may differ if the data, split
 
 ## Streamlit dashboard
 
-The dashboard is implemented in `web.py` and contains the following pages:
+The dashboard is implemented in `web.py` and contains the following sections:
 
 1. Overview
 2. Data Explorer
@@ -85,6 +87,19 @@ The dashboard is implemented in `web.py` and contains the following pages:
 5. Prediction Studio
 6. Model Evaluation
 7. Prediction History
+
+### Prediction Studio and Mix Composition Analysis
+
+The Prediction Studio accepts the seven concrete ingredient quantities (kg/m³) and curing age (days), then uses the saved polynomial-regression pipeline to estimate compressive strength in MPa. The analysis uses the inputs and the model's prediction to provide additional context about the mix.
+
+- **Binder content:** calculates total binder as Cement + Blast Furnace Slag + Fly Ash.
+- **Binder composition:** examines the relative proportions of cement, slag, and fly ash within the binder.
+- **Water-to-binder ratio (W/B):** calculates Water / total binder and provides a rule-of-thumb interpretation: below 0.35 is categorized as low, 0.35–0.45 as a commonly explored range, and above 0.45 as high. These are analytical guideposts, not universal concrete-design limits.
+- **Curing-age context:** considers the entered age when presenting observations.
+- **Strength-based observations:** contextualizes the model's predicted strength using categories below 20 MPa, 20–39.99 MPa, and 40 MPa or above.
+- **Overall recommendation:** combines the mix indicators and predicted-strength category to produce rule-based observations. It does not automatically alter the entered mix or guarantee a compliant/optimized concrete design.
+
+These analysis rules are intended as informational decision-support, not as engineering design specifications. Mix designs should be validated through appropriate laboratory testing and engineering review.
 
 ## Project structure
 
@@ -146,6 +161,7 @@ Streamlit will provide a local URL in the terminal (typically `http://localhost:
 3. Enter the ingredient quantities in kg/m³ and concrete age in days.
 4. Select **Generate Prediction**.
 5. View the estimated compressive strength in MPa.
+6. Review the Mix Composition Analysis and the prediction-based observations/recommendations shown for the entered mix.
 
 ## Model evaluation metrics
 
@@ -170,7 +186,8 @@ For regression, R² is a model-fit metric—not classification accuracy.
 
 ## Limitations
 
-- Predictions are estimates based on the data and model; they are not a substitute for laboratory testing or engineering validation.
+- Predictions and mix-composition observations are analytical estimates based on the dataset, model, and simple rule-based checks; they are not a substitute for laboratory testing or engineering validation.
+- Water-to-binder ratio ranges and strength categories in the composition analysis are general interpretive guideposts, not universal standards or mix-design specifications.
 - Model performance depends on the dataset's range and quality. Predictions for inputs outside the observed data range may be unreliable.
 - Prediction history is maintained in Streamlit session state and is not a permanent database.
 
@@ -184,7 +201,7 @@ For regression, R² is a model-fit metric—not classification accuracy.
 
 ## Author
 
-**Surya**  
+**Surya Boganadhula**  
 GitHub: [surya-lab-0](https://github.com/surya-lab-0)
 
 ---
