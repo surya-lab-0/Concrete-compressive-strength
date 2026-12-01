@@ -1,0 +1,5 @@
+Docs/Assignments/
+__pycache__/
+*.pyc
+.venv/
+venv/
