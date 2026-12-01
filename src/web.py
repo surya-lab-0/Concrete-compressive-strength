@@ -182,8 +182,9 @@ elif page == "Pairplot Analysis":
         )
 elif page == "Prediction Studio":
     st.subheader("Prediction Studio")
+    BASE_DIR = Path(__file__).resolve().parent
     model = joblib.load(
-        "concrete_compressive_strength.pkl"
+        str(BASE_DIR / "concrete_compressive_strength.pkl")
     )
     st.write(
         "Enter the concrete composition and age "
