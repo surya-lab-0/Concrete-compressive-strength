@@ -468,6 +468,7 @@ elif page == "Prediction Studio":
     "modification through laboratory testing and applicable standards."
 )
 elif page == "Model Evaluation":
+    BASE_DIR = Path(__file__).resolve().parent.parent
     st.subheader("Model Evaluation")
     model = joblib.load(str(BASE_DIR / "concrete_compressive_strength.pkl"))
     target = "Strength"
