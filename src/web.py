@@ -9,11 +9,14 @@ from sklearn.model_selection import train_test_split
 
 st.set_page_config(
     page_title="Concrete compressive strength",
-    page_icon=r"C:\Users\SURYA\Desktop\IDS_SEM\Concrete_icon.png",
+    page_icon="Concrete_icon.png",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-df=pd.read_csv(r'Concrete_Data.csv')
+from pathlib import Path
+import pandas as pd
+BASE_DIR = Path(__file__).resolve().parent.parent
+df = pd.read_csv(BASE_DIR / "data" / "Concrete_Data.csv")
 st.sidebar.title("Concrete ML")
 st.sidebar.markdown("Strength Predction & Analytics")
 st.sidebar.divider()
