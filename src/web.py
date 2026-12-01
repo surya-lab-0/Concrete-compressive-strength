@@ -6,16 +6,16 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
-
-st.set_page_config(
-    page_title="Concrete compressive strength",
-    page_icon="Concrete_icon.png",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
 from pathlib import Path
 import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+st.set_page_config(
+    page_title="Concrete compressive strength",
+    page_icon=str(BASE_DIR / "Concrete_icon.png"),
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 df = pd.read_csv(BASE_DIR / "data" / "Concrete_Data.csv")
 st.sidebar.title("Concrete ML")
 st.sidebar.markdown("Strength Predction & Analytics")
