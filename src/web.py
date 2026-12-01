@@ -13,7 +13,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-df=pd.read_csv(r'Data\Concrete_Data.csv')
+df=pd.read_csv(r'C:\Users\SURYA\Desktop\Concrete\Concrete-compressive-strength\data\Concrete_Data.csv')
 st.sidebar.title("Concrete ML")
 st.sidebar.markdown("Strength Predction & Analytics")
 st.sidebar.divider()
