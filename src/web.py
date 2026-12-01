@@ -469,7 +469,7 @@ elif page == "Prediction Studio":
 )
 elif page == "Model Evaluation":
     st.subheader("Model Evaluation")
-    model = joblib.load("concrete_compressive_strength.pkl")
+    model = joblib.load(str(BASE_DIR / "concrete_compressive_strength.pkl"))
     target = "Strength"
     X = df.drop(columns=[target])
     y = df[target]
